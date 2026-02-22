@@ -1130,7 +1130,10 @@ def request_civit_api(api_url=None, skip_error_check=False):
         response = requests.get(api_url, headers=headers, timeout=(60,30), proxies=proxies, verify=ssl)
         if skip_error_check:
             response.encoding = "utf-8"
-            data = json.loads(response.text)
+            try:
+                data = json.loads(response.text)
+            except Exception:
+                return "error"
             return data
         response.raise_for_status()
     except requests.exceptions.Timeout as e:

@@ -1,5 +1,9 @@
-from modules.shared import opts
-do_debug_print = getattr(opts, "civitai_debug_prints", False)
+try:
+    from modules.shared import opts
+    do_debug_print = getattr(opts, "civitai_debug_prints", False)
+except Exception:
+    opts = None
+    do_debug_print = False
 def init():
     import warnings, os, json
     from urllib3.exceptions import InsecureRequestWarning

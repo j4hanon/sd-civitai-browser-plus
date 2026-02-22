@@ -19,6 +19,10 @@ def git_tag():
     except:
         return None
 
+
+# Forge/NEO WEBUI対応: modules_forge, ver_bool, version.parse, launch_utils, opts/cmd_optsの存在チェック
+forge = False
+ver_bool = False
 try:
     import modules_forge
     forge = True
@@ -30,16 +34,18 @@ if not forge:
     try:
         from packaging import version
         ver = git_tag()
-
         if not ver:
             try:
                 from modules import launch_utils
                 ver = launch_utils.git_tag()
-            except:
+            except Exception:
                 ver_bool = False
         if ver:
             ver = ver.split('-')[0].rsplit('-', 1)[0]
-            ver_bool = version.parse(ver[0:]) >= version.parse("1.7")
+            try:
+                ver_bool = version.parse(ver[0:]) >= version.parse("1.7")
+            except Exception:
+                ver_bool = False
     except ImportError:
         print("Python module 'packaging' has not been imported correctly, please try to restart or install it manually.")
         ver_bool = False

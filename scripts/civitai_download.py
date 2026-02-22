@@ -81,9 +81,13 @@ def start_aria2_rpc():
     except Exception as e:
         print(f"Failed to start Aria2 RPC server: {e}")
         
+
+# SilentLuxRayパッチ: aria2path, os_type, stop_rpc, cmd_opts属性存在チェック
 aria2path = Path(__file__).resolve().parents[1] / "aria2"
 os_type = platform.system()
 
+aria2 = None
+stop_rpc = None
 if os_type == 'Windows':
     aria2 = os.path.join(aria2path, 'win', 'aria2.exe')
     stop_rpc = "taskkill /im aria2.exe /f"
